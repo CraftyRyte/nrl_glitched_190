@@ -5,7 +5,7 @@
 // skills    short tags                           does      what they actually did this season
 window.GLITCHED = (function () {
   const team = [
-    { id: "1", name: "Pranjal", role: "Chief Executive Officer · Team Lead", photo: "images/member-1.webp",
+    { id: "1", name: "Pranjal Agarwal", role: "Chief Executive Officer · Team Lead", photo: "images/member-1.webp",
       owns: ["Electronics and wiring", "Programming and autonomy", "Judge presentation"], supports: ["Robot design", "Mechanical assembly", "Game strategy", "Driving and match play"],
       skills: ["C++17", "PlatformIO", "NRL SDK", "PID control", "Harness build"],
       does: ["Wrote the autonomous routine", "Built the power and signal harness"] },
@@ -13,27 +13,27 @@ window.GLITCHED = (function () {
       owns: ["Photo and video"], supports: ["Marketing and branding"],
       skills: ["Cinematography", "Shot planning", "Video editing", "Campaign content"],
       does: ["Documented every build session", "Supports the four-channel campaign"] },
-    { id: "3", name: "Abhijay", role: "Chief Technology Officer", photo: "images/member-3.webp",
+    { id: "3", name: "Abhijay Bidari", role: "Chief Technology Officer", photo: "images/member-3.webp",
       owns: ["Robot design", "Mechanical assembly"], supports: ["Electronics and wiring", "Programming and autonomy", "Website"],
       skills: ["Mechanical design", "ESP32-S3 firmware flashing", "Servo actuation", "Wiring"],
       does: ["Designed and assembled the chassis", "Fixed the infrared array detection fault"] },
     { id: "4", name: "Naomi Davis", role: "Chief Marketing Officer", photo: "images/member-4.webp",
-      owns: ["Marketing and branding"], supports: ["Engineering notebook"],
+      owns: ["Marketing and branding"], supports: [],
       skills: ["Campaign planning", "Content strategy", "Audience engagement"],
-      does: ["Drafted the engineering notebook", "Shapes the published content"] },
-    { id: "5", name: "Neil", role: "Chief Pilot (Driver)", photo: "images/member-5.webp",
+      does: ["Leads marketing and branding", "Shapes the published content"] },
+    { id: "5", name: "Neil Anand", role: "Chief Pilot (Driver)", photo: "images/member-5.webp",
       owns: ["Driving and match play", "Game strategy", "Rules research", "Website"], supports: [],
       skills: ["Teleoperated driving", "Rule analysis", "Match strategy", "Web development"],
       does: ["Drives Pixel in every match", "Built nrlglitched190.vercel.app"] },
     { id: "6", name: "Saanvi Lalwani", role: "Chief Operating Officer · Team Manager", photo: "images/member-6.webp",
-      owns: ["Planning and deadlines"], supports: ["Presentation to judges"],
+      owns: ["Planning and deadlines"], supports: ["Engineering notebook", "Presentation to judges"],
       skills: ["Project scheduling", "Technical documentation", "Concept sketching"],
       does: ["Drew the first concept sketches", "Scheduled all 8 build sessions"] },
     { id: "7", name: "Rhea Mehrotra", role: "Managing Director", photo: "images/member-7.webp",
       owns: ["Engineering notebook"], supports: ["Planning and deadlines", "Rules research"],
       skills: ["Project scheduling", "Milestone tracking", "Technical documentation"],
       does: ["Wrote the season plan", "Tracks every milestone"] },
-    { id: "8", name: "Neha", role: "Editor-in-Chief", photo: "images/member-8.webp",
+    { id: "8", name: "Neha Gowrishankar", role: "Editor-in-Chief", photo: "images/member-8.webp",
       owns: ["Human Player on match day"], supports: ["Photo and video"],
       skills: ["Technical writing", "Editing", "Layout design", "Match-day operations"],
       does: ["Designed every member introduction post", "Feeds the Source Zone on match day"] }
@@ -41,13 +41,13 @@ window.GLITCHED = (function () {
 
   // Responsibility matrix: [work area, lead, support]
   const matrix = [
-    ["Robot design", "Abhijay", "Pranjal"], ["Mechanical assembly", "Abhijay", "Pranjal"],
-    ["Electronics and wiring", "Pranjal", "Abhijay"], ["Programming and autonomy", "Pranjal", "Abhijay"],
-    ["Game strategy", "Neil", "Pranjal"], ["Rules research", "Neil", "Rhea Mehrotra"],
-    ["Driving and match play", "Neil", "Pranjal"], ["Human Player (match day)", "Neha", ""],
-    ["Engineering notebook", "Rhea Mehrotra", "Naomi Davis"], ["Presentation to judges", "Pranjal", "Saanvi Lalwani"],
-    ["Planning and deadlines", "Saanvi Lalwani", "Rhea Mehrotra"], ["Photo and video", "Saanvi Kumar", "Neha"],
-    ["Marketing and branding", "Naomi Davis", "Saanvi Kumar"], ["Website", "Neil", "Abhijay"]
+    ["Robot design", "Abhijay Bidari", "Pranjal Agarwal"], ["Mechanical assembly", "Abhijay Bidari", "Pranjal Agarwal"],
+    ["Electronics and wiring", "Pranjal Agarwal", "Abhijay Bidari"], ["Programming and autonomy", "Pranjal Agarwal", "Abhijay Bidari"],
+    ["Game strategy", "Neil Anand", "Pranjal Agarwal"], ["Rules research", "Neil Anand", "Rhea Mehrotra"],
+    ["Driving and match play", "Neil Anand", "Pranjal Agarwal"], ["Human Player (match day)", "Neha Gowrishankar", ""],
+    ["Engineering notebook", "Rhea Mehrotra", "Saanvi Lalwani"], ["Presentation to judges", "Pranjal Agarwal", "Saanvi Lalwani"],
+    ["Planning and deadlines", "Saanvi Lalwani", "Rhea Mehrotra"], ["Photo and video", "Saanvi Kumar", "Neha Gowrishankar"],
+    ["Marketing and branding", "Naomi Davis", "Saanvi Kumar"], ["Website", "Neil Anand", "Abhijay Bidari"]
   ];
   // ===== END OF EDITABLE AREA =====
 
@@ -65,7 +65,7 @@ window.GLITCHED = (function () {
   if (slats) {
     slats.innerHTML = team.map((m, i) => `
       <a class="slat${i === 0 ? " is-on" : ""}" href="${href(m)}">
-        <img src="${esc(m.photo)}" alt="${esc(m.name)}, masked portrait" width="337" height="521" loading="lazy" decoding="async">
+        <img src="${esc(m.photo)}" alt="${esc(m.name)}, masked portrait" width="506" height="782" loading="lazy" decoding="async">
         <span class="slat-n">${pad(i + 1)}</span>
         <div class="slat-t"><h3>${esc(m.name)}</h3><p>${esc(m.role)}</p></div>
       </a>`).join("");
@@ -79,7 +79,7 @@ window.GLITCHED = (function () {
   if (roster) {
     roster.innerHTML = team.map((m, i) => `
       <li><a href="${href(m)}">
-        <div class="frame"><img src="${esc(m.photo)}" alt="${esc(m.name)}, masked portrait" width="337" height="521" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"></div>
+        <div class="frame"><img src="${esc(m.photo)}" alt="${esc(m.name)}, masked portrait" width="506" height="782" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"></div>
         <h3 class="d4"><i>${pad(i + 1)}</i> ${esc(m.name)}</h3>
         <p class="mono">${esc(m.role)}</p>
       </a></li>`).join("");
@@ -108,7 +108,7 @@ window.GLITCHED = (function () {
       <section class="ph"><div class="wrap">
         <p class="tag"><a class="inline" href="team.html">Team</a> <b>/ ${pad(i + 1)} of ${pad(team.length)}</b></p>
         <div class="m-hero" style="margin-top:2.2rem">
-          <div class="frame"><img src="${esc(m.photo)}" alt="${esc(m.name)}, masked portrait" width="337" height="521"></div>
+          <div class="frame"><img src="${esc(m.photo)}" alt="${esc(m.name)}, masked portrait" width="506" height="782"></div>
           <div>
             <p class="num" aria-hidden="true">${pad(i + 1)}</p>
             <h1 class="d2">${esc(m.name)}</h1>

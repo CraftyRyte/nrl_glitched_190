@@ -50,10 +50,16 @@ def run():
         check(page.locator(".tbl tbody tr").count() == 11, "calibration table: ten runs plus the mean")
         check("1503" in page.locator(".tbl").first.inner_text(), "calibration table: run 1 left count")
         ctx.close()
+        ctx, page = open_page(b, "team.html", DESKTOP)
+        page.evaluate("document.querySelectorAll('#roster img').forEach(i=>i.loading='eager')"); page.wait_for_timeout(1500)
+        dims = page.evaluate("[...document.querySelectorAll('#roster img')].map(i=>i.naturalWidth+'x'+i.naturalHeight)")
+        check(len(dims) == 8 and len(set(dims)) == 1, f"portraits all the same size: {dims}")
+        ctx.close()
         ctx, page = open_page(b, "index.html", DESKTOP)
         cr = page.evaluate("[...document.querySelectorAll('#credits div')].map(d=>d.innerText.replace(/\\s+/g,' ').trim())")
         check(any(c.upper().startswith("MARKETING AND BRANDING NAOMI DAVIS") for c in cr), f"credits: marketing lead is Naomi Davis {cr}")
         check(any(c.upper().startswith("ENGINEERING NOTEBOOK RHEA MEHROTRA") for c in cr), "credits: notebook lead is Rhea Mehrotra")
+        mx = page.evaluate("1")
         ctx.close()
 
         # ---- every page, both sizes ----
@@ -93,7 +99,7 @@ def run():
         ctx.close()
 
         # ---- member profiles ----
-        names = ["Pranjal", "Saanvi Kumar", "Abhijay", "Naomi Davis", "Neil", "Saanvi Lalwani", "Rhea Mehrotra", "Neha"]
+        names = ["Pranjal Agarwal", "Saanvi Kumar", "Abhijay Bidari", "Naomi Davis", "Neil Anand", "Saanvi Lalwani", "Rhea Mehrotra", "Neha Gowrishankar"]
         for i, n in enumerate(names, 1):
             ctx, page = open_page(b, f"member.html?id={i}", DESKTOP)
             check(page.locator("h1").inner_text().strip().lower() == n.lower(), f"member {i} shows {n}")
