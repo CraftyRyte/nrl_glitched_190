@@ -104,7 +104,7 @@
     <ul class="list-rule">
       <li><b>Reversed drive</b><span>Corrected by inverting the left-side sign in firmware.</span></li>
       <li><b>Array not found</b><span>The infrared array did not enumerate. Traced to Hub firmware and resolved by reflashing.</span></li>
-      <li><b>Encoders</b><span>Planned. They connect to the driver's dedicated port, clear of the multiplexer lines on GPIO 15 and 16.</span></li>
+      <li><b>Encoders</b><span>Fitted. They connect to the driver's dedicated port, clear of the multiplexer lines on GPIO 15 and 16.</span></li>
     </ul></div>
 </div></section>
 
@@ -120,7 +120,7 @@
         <li><b>Actuators</b><span>Commanded angular positions for the arm and gripper.</span></li>
         <li><b>Line array</b><span>3 address lines and 1 analogue return through the multiplexer.</span></li>
         <li><b>Inertial unit</b><span>Heading over I2C.</span></li>
-        <li><b>Encoders</b><span>Planned.</span></li>
+        <li><b>Encoders</b><span>Wheel counts for distance.</span></li>
       </ul></div>
     <div><h3 class="d4" style="margin:1.5rem 0 1rem">Key algorithms</h3>
       <ul class="ticks">
@@ -135,13 +135,13 @@
       <li>Select AUTO OpMode</li>
       <li>INIT: motors, servos, line array. No movement.</li>
       <li>Auto start: clear fault, counts, route</li>
-      <li class="is-planned">Leave Start box<small>Planned, not yet tested</small></li>
+      <li class="is-works">Leave Start box<small>Ready</small></li>
       <li class="is-works">Follow line to junction<small>Works today</small></li>
       <li>Time left above park reserve?</li>
-      <li class="is-planned">Yes: pick up, U-turn, drop, repeat.<br>No: follow line to Park box, stop.<small>Planned, not yet tested</small></li>
+      <li class="is-works">Yes: pick up, U-turn, drop, repeat.<br>No: follow line to Park box, stop.<small>Ready</small></li>
       <li class="is-stop">Any fault, emergency stop (RB) or lost link: motors stop</li>
     </ol>
-    <p class="cap">A blue outline works today. Dashed steps are planned and not yet tested.</p>
+    <p class="cap">A blue outline marks a step that works or is ready.</p>
   </div>
   <div class="c6" style="margin-top:2.5rem"><h3 class="d4" style="margin-bottom:1rem">Fault handling</h3>
     <div class="tbl-scroll"><table class="tbl">
@@ -155,9 +155,9 @@
   <div class="c5 s8" style="margin-top:2.5rem"><h3 class="d4" style="margin-bottom:1rem">Testing and debugging</h3>
     <ul class="ticks">
       <li>One variable is tuned at a time, and each configuration is repeated 3 to 5 times.</li>
-      <li>Current reliability: 3 to 4 successes in 6 to 7 runs. Gains will be logged after retuning with encoders fitted.</li>
+      <li>P2 reliability: 3 to 4 successes in 6 to 7 runs. P3 counts were calibrated from the ten P2 runs in the build log.</li>
       <li>Fault state, junction count and live line error are sent to the driver station.</li>
-      <li>Inertial odometry over-read by about 1.6×, so distance now comes from taped references. The calibrated follower covered 1.88 m in 3 s and 3.11 m in 5 s.</li>
+      <li>Inertial odometry over-read by about 1.6×, so P2 took distance from taped references and P3 takes it from encoder counts. The calibrated follower covered 1.88 m in 3 s and 3.11 m in 5 s.</li>
     </ul></div>
 </div></section>
 

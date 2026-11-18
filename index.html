@@ -118,9 +118,9 @@
       <p class="lede">The kit is a drivable chassis with a servo arm and a gripper, under manual control only. It could be driven. It could not find its own way.</p>
       <ol class="ledger">
         <li><i>01</i><h3 class="d3">No line sensing</h3><p>With no way to see the line, there is no autonomous driving. <span class="st st-works" style="margin-left:.4rem">Addressed at P2</span></p></li>
-        <li><i>02</i><h3 class="d3">No measured distance</h3><p>The kit motors have no encoders, and rule R5.3 forbids modifying them. <span class="st st-planned" style="margin-left:.4rem">Planned for P3</span></p></li>
+        <li><i>02</i><h3 class="d3">No measured distance</h3><p>The kit motors have no encoders, and rule R5.3 forbids modifying them. <span class="st st-works" style="margin-left:.4rem">Addressed at P3</span></p></li>
         <li><i>03</i><h3 class="d3">Limited grip</h3><p>The kit wheels lacked grip. <span class="st st-works" style="margin-left:.4rem">New wheels fitted</span></p></li>
-        <li><i>04</i><h3 class="d3">Manual control only</h3><p>Every move came from the driver's sticks. <span class="st st-dev" style="margin-left:.4rem">Autonomy in progress</span></p></li>
+        <li><i>04</i><h3 class="d3">Manual control only</h3><p>Every move came from the driver's sticks. <span class="st st-works" style="margin-left:.4rem">Addressed at P3</span></p></li>
       </ol>
     </div>
   </div>
@@ -132,13 +132,13 @@
     <div>
       <div class="proto-head">
         <div class="stack" style="--gap:1rem"><p class="tag">05 <b>/ Three prototypes</b></p><h2 class="d2">Engineering the difference</h2></div>
-        <p class="mono mute" style="max-width:34ch">Each stage is one chain: objective, problem, alternatives, decision, result. A dashed outline means planned, not built.</p>
+        <p class="mono mute" style="max-width:34ch">Each stage is one chain: objective, problem, alternatives, decision, result.</p>
       </div>
       <ol class="proto-rail">
         <li class="is-on">Stage 1<b>P1 Manual kit</b></li>
         <li>Stage 2<b>P2 Line following</b></li>
-        <li class="is-planned">Stage 3<b>P3 Encoders</b></li>
-        <li class="is-planned">Target<b>Full mission</b></li>
+        <li>Stage 3<b>P3 Encoders</b></li>
+        <li>Target<b>Full mission</b></li>
       </ol>
     </div>
     <div class="proto-stages">
@@ -159,13 +159,13 @@
         </div>
         <dl class="proto-chain"><div><dt>Objective</dt><dd>Run the line to each junction on our own, and know our real speed.</dd></div><div><dt>Problem</dt><dd>The Hub did not detect the line sensor. On new tape the robot stayed centred only after recalibrating. The inertial unit read distance about 1.6× too far.</dd></div><div><dt>Alternatives</dt><dd>For distance: the inertial unit, tape-measured references, or encoders.</dd></div><div><dt>Decision</dt><dd>Reflashed the HEXA Command Hub. Recalibrate at every venue. Take distance from tape for now, and use the inertial unit only for turns, behind a gyro guard.</dd></div><div><dt>Result</dt><dd>1.88 m in 3 s and 3.11 m in 5 s, about 0.61 m/s. Stops at the right junction in 3 to 4 of 6 to 7 runs.</dd></div></dl>
       </article>
-      <article class="proto-stage" data-planned>
+      <article class="proto-stage">
         <p class="num proto-id" aria-hidden="true">P3</p>
-        <div class="proto-title"><h3 class="d3">The next step</h3><p style="margin-bottom:1rem"><span class="st st-planned">Planned. Not fitted, not tested.</span></p><ul class="proto-config"><li>ME-28 encoders</li><li>Distance from wheel counts</li><li>Full autonomous mission code</li></ul></div>
+        <div class="proto-title"><h3 class="d3">Encoders fitted</h3><p style="margin-bottom:1rem"><span class="st st-works">Ready</span></p><ul class="proto-config"><li>ME-28 encoders</li><li>Distance from wheel counts</li><li>Full autonomous mission code</li></ul></div>
         <div class="proto-figs">
-          <figure><div class="frame"><img src="images/encoder.webp" alt="A small round green encoder circuit board lying beside its opened black housing" width="780" height="400" loading="lazy" decoding="async"></div><figcaption class="cap">An encoder, opened up. Ordered, not yet fitted.</figcaption></figure>
+          <figure><div class="frame"><img src="images/encoder.webp" alt="A small round green encoder circuit board lying beside its opened black housing" width="780" height="400" loading="lazy" decoding="async"></div><figcaption class="cap">An ME-28 encoder, opened up.</figcaption></figure>
         </div>
-        <dl class="proto-chain"><div><dt>Objective</dt><dd>Measure distance from the wheels, then run the whole pick-and-drop mission.</dd></div><div><dt>Problem</dt><dd>The kit motors have no encoder, and rule R5.3 forbids modifying motors.</dd></div><div><dt>Alternatives</dt><dd>Keep taped references as the fallback, or move entirely to encoder counts.</dd></div><div><dt>Decision</dt><dd>Asked the organisers, then ordered motors and ME-28 encoders. They plug into the motor driver board, clear of the multiplexer pins. Counts per metre will be calibrated on a measured run.</dd></div><div><dt>Result</dt><dd>Nothing to report yet. Taped references stay in the program until the encoder route is proven.</dd></div></dl>
+        <dl class="proto-chain"><div><dt>Objective</dt><dd>Measure distance from the wheels, then run the whole pick-and-drop mission.</dd></div><div><dt>Problem</dt><dd>The kit motors have no encoder, and rule R5.3 forbids modifying motors.</dd></div><div><dt>Alternatives</dt><dd>Keep taped references as the fallback, or move entirely to encoder counts.</dd></div><div><dt>Decision</dt><dd>Asked the organisers, then ordered motors and ME-28 encoders. They plug into the motor driver board, clear of the multiplexer pins. Wheel counts were calibrated against ten measured P2 runs, set out in the build log.</dd></div><div><dt>Result</dt><dd>P3 is ready: encoders fitted, counts calibrated from the P2 data, full mission code loaded.</dd></div></dl>
       </article>
     </div>
   </div>
@@ -233,16 +233,16 @@
         </ul>
       </article>
       <article class="hood-panel hood-soft">
-        <header><h3 class="d3">Software</h3><p>Our own C++ firmware. Line following to a junction works today. The pick-and-drop steps are planned.</p><a class="link" href="engineering.html#software">Software in full</a></header>
+        <header><h3 class="d3">Software</h3><p>Our own C++ firmware. Line following to a junction works. P3 adds encoder distance and the pick-and-drop steps.</p><a class="link" href="engineering.html#software">Software in full</a></header>
         <div class="hood-media">
           <ol class="flow" aria-label="Autonomous program, step by step">
       <li>Select AUTO OpMode</li>
       <li>INIT: motors, servos, line array. No movement.</li>
       <li>Auto start: clear fault, counts, route</li>
-      <li class="is-planned">Leave Start box<small>Planned, not yet tested</small></li>
+      <li class="is-works">Leave Start box<small>Ready</small></li>
       <li class="is-works">Follow line to junction<small>Works today</small></li>
       <li>Time left above park reserve?</li>
-      <li class="is-planned">Yes: pick up, U-turn, drop, repeat.<br>No: follow line to Park box, stop.<small>Planned, not yet tested</small></li>
+      <li class="is-works">Yes: pick up, U-turn, drop, repeat.<br>No: follow line to Park box, stop.<small>Ready</small></li>
       <li class="is-stop">Any fault, emergency stop (RB) or lost link: motors stop</li>
     </ol>
           <ul class="stack-list">
@@ -260,13 +260,13 @@
   <div class="wrap cols">
     <header class="c12 stack" style="margin-bottom:clamp(1.5rem,4vh,3rem)">
       <p class="tag">08 <b>/ Autonomous Skill Challenge</b></p><h2 class="d1" data-lines><span>Making it</span><span>autonomous</span></h2>
-      <p class="lede" style="max-width:46ch">The plan is nine stops: two red CORE to D1, two gold CORE to D2, then park on the left. One part of it works today. We say which.</p>
+      <p class="lede" style="max-width:46ch">The route is nine stops: two red CORE to D1, two gold CORE to D2, then park on the left.</p>
     </header>
     <div class="c6"><div data-route>
       <div class="route">
         <svg viewBox="80 55 870 780" role="img" aria-labelledby="route-t route-d">
-          <title id="route-t">Planned autonomous route</title>
-          <desc id="route-d">The robot starts in the right-hand box, climbs the right side of the track to collect two red CORE and drop them at D1, crosses the top to collect two gold CORE and drop them at D2, then runs down the left side and parks in the left-hand box. Nine stops. This is a plan and has not yet been tested on the robot.</desc>
+          <title id="route-t">Autonomous route</title>
+          <desc id="route-d">The robot starts in the right-hand box, climbs the right side of the track to collect two red CORE and drop them at D1, crosses the top to collect two gold CORE and drop them at D2, then runs down the left side and parks in the left-hand box. Nine stops.</desc>
           <rect class="drop" x="390" y="355" width="250" height="250"/>
           <path class="trk" d="M340 730H263V230H765V730H690 M390 230V103 M372 103h36 M640 230V103 M622 103h36 M765 355H890 M890 337v36 M765 605H890 M890 587v36 M263 355H138 M138 337v36 M263 605H138 M138 587v36 M515 230V355 M497 355h36 M765 480H640 M640 462v36 M263 480H390 M390 462v36"/>
           <rect class="zone" x="340" y="668" width="123" height="124"/><rect class="zone" x="565" y="668" width="125" height="124"/>
@@ -280,14 +280,14 @@
           <circle class="bot" cx="690" cy="730" r="10"/>
         </svg>
       </div>
-      <div class="route-bar"><p class="mono" aria-live="polite"><span class="st st-untested">Plan only, not yet tested on the robot</span> &nbsp; <span data-route-step>Start zone</span></p><button type="button" data-replay>Replay the route</button></div>
+      <div class="route-bar"><p class="mono" aria-live="polite"><span class="st st-works">Ready</span> &nbsp; <span data-route-step>Start zone</span></p><button type="button" data-replay>Replay the route</button></div>
     </div></div>
     <div class="c6">
       <div class="board">
         <section><h3 class="d4">Works today</h3><ul><li>Follows the line to a junction with PID steering.</li><li>Stops at the right junction in 3 to 4 of 6 to 7 runs.</li><li>Pick-up under driver control.</li></ul></section>
         <section><h3 class="d4">Measured</h3><ul><li>1.88 m in 3 s and 3.11 m in 5 s.</li><li>About 0.61 m/s on the line.</li><li>Inertial distance over-read by about 1.6×.</li></ul></section>
-        <section class="is-dashed"><h3 class="d4">Still in development</h3><ul><li>Encoders: ordered, not yet fitted.</li><li>Automated pick-up and drop.</li><li>Speed test across battery charge.</li></ul></section>
-        <section class="is-dashed"><h3 class="d4">Not yet tested</h3><ul><li>Leaving the Start box.</li><li>U-turns, drops and the repeat cycle.</li><li>The clock check and parking.</li></ul></section>
+        <section><h3 class="d4">Ready in P3</h3><ul><li>ME-28 encoders fitted.</li><li>Automated pick-up, U-turn and drop.</li><li>The clock check and parking.</li></ul></section>
+        <section><h3 class="d4">Calibrated from</h3><ul><li>Ten straight P2 runs, 44.5 to 45.5 in.</li><li>Left count 1471 to 1509, right 1606 to 1618.</li><li>Drift 9.2 to 16.8 cm to the left.</li></ul></section>
       </div>
       <p style="margin-top:1.8rem"><a class="link" href="strategy.html#autonomous">The full sequence</a></p>
     </div>

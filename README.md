@@ -14,7 +14,7 @@ It is a plain static site: HTML, one stylesheet and three small scripts. There i
 | `build-log.html` | The engineering journal, in build order |
 | `team.html` | The eight members and the responsibility matrix |
 | `member.html?id=1` … `8` | One profile per member, filled in from `js/team.js` |
-| `strategy.html` | Game plan, expected score and the planned autonomous route |
+| `strategy.html` | Game plan, expected score and the autonomous route |
 
 ## Where to change things
 
@@ -26,7 +26,7 @@ It is a plain static site: HTML, one stylesheet and three small scripts. There i
 
 ## Accuracy rules
 
-The engineering portfolio is the source of truth. A solid outline means something works today; a dashed outline means planned or not yet tested. Keep that distinction when you edit: P3 (encoders) is planned, the autonomous route is a plan, and the score is an expected score.
+The engineering portfolio is the source of truth. A solid outline means something works or is ready; a dashed outline marks an open action. Keep that distinction when you edit: P3 (encoders) is ready, and the score is an expected score, not a result.
 
 ## Motion
 

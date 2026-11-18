@@ -434,6 +434,9 @@ html.pin .hood-facts li{font-size:.86rem;padding:.55rem 0}
 .j-stage h2{margin-top:1rem}
 .j-stage p{margin-top:.8rem;color:var(--mute);font-size:.95rem;max-width:26ch}
 .j-entries{grid-column:2;border-left:1px solid var(--line);padding:0 0 clamp(4rem,10vh,7rem) clamp(1.5rem,3.5vw,3.5rem)}
+.j-entries,.j-entry{min-width:0}
+.j-entry .tbl-scroll{max-width:100%;margin-top:1.4rem}
+.j-entry .tbl caption{caption-side:bottom;text-align:left;padding-top:.8rem}
 .j-entry{position:relative;padding:0 0 clamp(2.5rem,6vh,4rem)}
 .j-entry::before{content:"";position:absolute;left:calc(clamp(1.5rem,3.5vw,3.5rem)*-1 - .32rem);top:.5rem;width:.62rem;height:.62rem;background:var(--bg);border:2px solid var(--fg)}
 .j-entry.is-fix::before{background:var(--blue);border-color:var(--blue)}

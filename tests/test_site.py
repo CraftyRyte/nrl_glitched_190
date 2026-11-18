@@ -45,6 +45,17 @@ def run():
         kw = {"executable_path": os.environ["CHROME"], "args": ["--no-sandbox"]} if os.environ.get("CHROME") else {}
         b = p.chromium.launch(**kw)
 
+        # ---- P2 calibration data and credits ----
+        ctx, page = open_page(b, "build-log.html", DESKTOP)
+        check(page.locator(".tbl tbody tr").count() == 11, "calibration table: ten runs plus the mean")
+        check("1503" in page.locator(".tbl").first.inner_text(), "calibration table: run 1 left count")
+        ctx.close()
+        ctx, page = open_page(b, "index.html", DESKTOP)
+        cr = page.evaluate("[...document.querySelectorAll('#credits div')].map(d=>d.innerText.replace(/\\s+/g,' ').trim())")
+        check(any(c.upper().startswith("MARKETING AND BRANDING NAOMI DAVIS") for c in cr), f"credits: marketing lead is Naomi Davis {cr}")
+        check(any(c.upper().startswith("ENGINEERING NOTEBOOK RHEA MEHROTRA") for c in cr), "credits: notebook lead is Rhea Mehrotra")
+        ctx.close()
+
         # ---- every page, both sizes ----
         links = set()
         for url in PAGES:
@@ -58,6 +69,9 @@ def run():
                 check(not broken, f"{tag}: images not loaded {broken}")
                 noalt = page.evaluate("[...document.images].filter(i=>!i.hasAttribute('alt')).length")
                 check(noalt == 0, f"{tag}: {noalt} images without alt")
+                body = page.evaluate("document.body.innerText").upper()
+                for bad in ("NOT YET TESTED", "NOT TESTED", "NOT YET FITTED", "NOT FITTED", "PLAN ONLY", "OE-28", "SAANVI KUMAR, MARKETING"):
+                    check(bad not in body, f"{tag}: no '{bad.lower()}' wording")
                 over = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
                 check(over <= 1, f"{tag}: page scrolls sideways by {over}px")
                 check(page.locator("h1").count() == 1, f"{tag}: expected exactly one h1, found {page.locator('h1').count()}")
@@ -79,7 +93,7 @@ def run():
         ctx.close()
 
         # ---- member profiles ----
-        names = ["Pranjal", "Saanvi Kumar", "Abhijay", "Naomi", "Neil", "Saanvi Lalwani", "Rhea", "Neha"]
+        names = ["Pranjal", "Saanvi Kumar", "Abhijay", "Naomi Davis", "Neil", "Saanvi Lalwani", "Rhea Mehrotra", "Neha"]
         for i, n in enumerate(names, 1):
             ctx, page = open_page(b, f"member.html?id={i}", DESKTOP)
             check(page.locator("h1").inner_text().strip().lower() == n.lower(), f"member {i} shows {n}")
@@ -112,7 +126,8 @@ def run():
             check(page.evaluate("Math.abs(document.querySelector('.proto-in').getBoundingClientRect().top) < 2"), f"prototype sequence stays pinned at {f}")
         check(seen == [0, 1, 2], f"prototype stages follow scroll: {seen}")
         check(page.evaluate("document.querySelectorAll('.proto-stage.is-on .proto-chain div.is-on').length") == 5, "all five rows lit at the end of P3")
-        check("PLANNED" in page.locator(".proto-stage.is-on").inner_text().upper(), "P3 is labelled planned")
+        t = page.locator(".proto-stage.is-on").inner_text().upper()
+        check("READY" in t and "NOT FITTED" not in t and "NOT TESTED" not in t, "P3 is labelled ready")
         # hood: three panels slide sideways
         top = page.evaluate("document.querySelector('.hood').getBoundingClientRect().top+scrollY"); H = page.evaluate("document.querySelector('.hood').offsetHeight - innerHeight")
         xs = []
@@ -140,7 +155,7 @@ def run():
         # route
         page.evaluate("document.querySelector('#autonomous [data-route]').scrollIntoView({block:'center'})"); page.wait_for_timeout(12500)
         check(page.locator("#autonomous .stop.is-on").count() == 9, "route animation reaches all 9 stops")
-        check("NOT YET TESTED" in page.locator("#autonomous .route-bar").inner_text().upper(), "route is labelled as untested")
+        check("NOT YET TESTED" not in page.locator("#autonomous .route-bar").inner_text().upper(), "route is no longer labelled untested")
         check(not page.errors, f"home interactions: errors {page.errors[:3]}")
         ctx.close()
 
