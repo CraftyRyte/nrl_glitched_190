@@ -256,7 +256,7 @@ table{border-collapse:collapse;width:100%}
 .proto-in{padding:clamp(5rem,12vh,8rem) var(--pad)}
 .proto-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
 .proto-rail{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2rem;border-top:1px solid var(--line);position:relative}
-.proto-rail::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--red) 0 34%,var(--blue) 34%);transform:scaleX(var(--pin,1));transform-origin:left}
+.proto-rail::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--red) 0 34%,var(--blue) 34%);transform:scaleX(calc(.25 + var(--pin,1) * .5));transform-origin:left;height:3px}
 .proto-rail li{padding:.8rem 1rem 0 0;font:400 .64rem/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);transition:color .3s}
 .proto-rail b{display:block;font:700 1.05rem/1.1 var(--display);letter-spacing:.04em;color:inherit}
 .proto-rail li.is-on{color:var(--fg)}
@@ -282,9 +282,9 @@ html.pin .proto{height:560vh}
 html.pin .proto-in{position:sticky;top:0;height:100vh;padding-block:calc(var(--nav-h) + 1.2rem) 1.5rem;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;overflow:hidden}
 html.pin .proto-head .d2{font-size:clamp(2rem,3.6vw,3.6rem)}
 html.pin .proto-rail{margin-top:1.1rem}
-html.pin .proto-stages{position:relative;min-height:0}
-html.pin .proto-stage{position:absolute;inset:0;padding-top:clamp(1.4rem,4vh,3rem);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
-html.pin .proto-stage.is-on{opacity:1;visibility:visible;transition:opacity .45s .1s,visibility 0s}
+html.pin .proto-stages{display:flex;min-height:0;transform:translate3d(calc(var(--x,0) * -100%),0,0);will-change:transform}
+html.pin .proto-stage{flex:0 0 100%;padding-top:clamp(1.4rem,4vh,3rem);padding-right:clamp(2rem,5vw,5rem);opacity:.18;transition:opacity .5s}
+html.pin .proto-stage.is-on{opacity:1}
 html.pin .proto-id{font-size:clamp(6rem,min(15vw,26vh),15rem);transform:translateY(1.5rem);transition:transform .8s var(--ease)}
 html.pin .proto-stage.is-on .proto-id{transform:none}
 html.pin .proto-figs .frame{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease) .1s}

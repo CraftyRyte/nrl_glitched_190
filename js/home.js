@@ -15,8 +15,8 @@
     }
   }
 
-  // Prototype sequence: three stages share one pinned screen. Scroll position picks the stage,
-  // then lights its five rows (objective, problem, alternatives, decision, result) one at a time.
+  // Prototype sequence: scrolling down slides the three stages sideways on one pinned screen.
+  // Each stage holds while its five rows (objective, problem, alternatives, decision, result) light up.
   const proto = document.querySelector(".proto");
   if (proto) {
     const stages = $(".proto-stage", proto), railItems = $(".proto-rail li", proto);
@@ -24,9 +24,13 @@
     let lastKey = "";
     proto.addEventListener("pin", e => {
       const { q, on } = e.detail;
-      if (!on) { stages.forEach(s => s.classList.add("is-on")); rows.flat().forEach(r => r.classList.add("is-on")); railItems.forEach((r, i) => r.classList.toggle("is-on", i < stages.length)); lastKey = ""; return; }
-      const f = Math.min(0.9999, q) * stages.length, i = Math.floor(f), t = f - i;
-      const lit = Math.min(5, Math.floor(t * 7.2));
+      if (!on) { proto.style.removeProperty("--x"); stages.forEach(s => s.classList.add("is-on")); rows.flat().forEach(r => r.classList.add("is-on")); railItems.forEach((r, i) => r.classList.toggle("is-on", i < stages.length)); lastKey = ""; return; }
+      const n = stages.length, f = Math.min(0.9999, q) * n, i = Math.floor(f), t = f - i;
+      // first 70% of each stage's scroll lights its rows; the rest slides to the next stage
+      const g = i < n - 1 ? Math.min(1, Math.max(0, (t - 0.72) / 0.28)) : 0;
+      const x = i + g * g * (3 - 2 * g);
+      proto.style.setProperty("--x", x.toFixed(4));
+      const lit = Math.min(5, Math.floor(Math.min(1, t / 0.66) * 5.99));
       const key = i + ":" + lit;
       if (key === lastKey) return; lastKey = key;
       stages.forEach((s, n) => s.classList.toggle("is-on", n === i));

@@ -134,6 +134,9 @@ def run():
         check(page.evaluate("document.querySelectorAll('.proto-stage.is-on .proto-chain div.is-on').length") == 5, "all five rows lit at the end of P3")
         t = page.locator(".proto-stage.is-on").inner_text().upper()
         check("READY" in t and "NOT FITTED" not in t and "NOT TESTED" not in t, "P3 is labelled ready")
+        page.evaluate(f"scrollTo(0,{top}+{H}*0.5)"); page.wait_for_timeout(700)
+        bx = page.evaluate("[...document.querySelectorAll('.proto-stage')].map(s=>Math.round(s.getBoundingClientRect().left))")
+        check(bx[1] < 200 and bx[0] < -500 and bx[2] > 900, f"prototype stages slide horizontally: {bx}")
         # hood: three panels slide sideways
         top = page.evaluate("document.querySelector('.hood').getBoundingClientRect().top+scrollY"); H = page.evaluate("document.querySelector('.hood').offsetHeight - innerHeight")
         xs = []
