@@ -15,7 +15,7 @@
     }
   }
 
-  // Prototype sequence: scrolling down slides the three stages sideways on one pinned screen.
+  // Prototype sequence: scrolling down slides the stages sideways on one pinned screen.
   // Each stage holds while its five rows (objective, problem, alternatives, decision, result) light up.
   const proto = document.querySelector(".proto");
   if (proto) {

@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/InstrumentSans.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>(function(d){d.className="js";if(matchMedia("(min-width: 1001px) and (min-height: 640px)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pin")})(document.documentElement)</script>
-<link rel="preload" as="image" href="images/pixel.webp" imagesrcset="images/pixel-900.webp 900w, images/pixel.webp 1536w" imagesizes="(max-width:1000px) 118vw, 86vw">
+<link rel="preload" as="image" href="images/pixel-hero.webp" imagesrcset="images/pixel-hero-900.webp 900w, images/pixel-hero.webp 978w" imagesizes="(max-width:1000px) 118vw, 86vw">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
 <section class="hero" id="signal" data-ch="01" data-title="The signal" data-p="exit">
   <div class="hero-meta mono"><span>Team 190 / NRL 2026 / Hyperdrive</span><span>National Public School, Bangalore</span></div>
   <p class="hero-word" data-text="Glitched" aria-hidden="true">Glitched</p>
-  <div class="hero-robot"><img src="images/pixel.webp" srcset="images/pixel-900.webp 900w, images/pixel.webp 1536w" sizes="(max-width:1000px) 118vw, 86vw" alt="Pixel, the team's robot: four off-road tyres under clear acrylic plates, with a servo arm and gripper at the front" width="1536" height="1024" fetchpriority="high"></div>
+  <div class="hero-robot"><img src="images/pixel-hero.webp" srcset="images/pixel-hero-900.webp 900w, images/pixel-hero.webp 978w" sizes="(max-width:1000px) 118vw, 86vw" alt="Pixel, the team's robot: four off-road tyres under clear acrylic plates, with a servo arm and gripper at the front" width="978" height="768" fetchpriority="high"></div>
   <div class="hero-floor"></div>
   <div class="hero-copy">
     <div>
@@ -131,13 +131,14 @@
   <div class="proto-in">
     <div>
       <div class="proto-head">
-        <div class="stack" style="--gap:1rem"><p class="tag">05 <b>/ Three prototypes</b></p><h2 class="d2">Engineering the difference</h2></div>
+        <div class="stack" style="--gap:1rem"><p class="tag">05 <b>/ Prototypes</b></p><h2 class="d2">Engineering the difference</h2></div>
         <p class="mono mute" style="max-width:34ch">Each stage is one chain: objective, problem, alternatives, decision, result.</p>
       </div>
       <ol class="proto-rail">
         <li class="is-on">Stage 1<b>P1 Manual kit</b></li>
         <li>Stage 2<b>P2 Line following</b></li>
         <li>Stage 3<b>P3 Encoders</b></li>
+        <li class="is-soon">Stage 4<b>P4 Coming up</b></li>
         <li>Target<b>Full mission</b></li>
       </ol>
     </div>
@@ -166,6 +167,14 @@
           <figure><div class="frame"><img src="images/encoder.webp" alt="A small round green encoder circuit board lying beside its opened black housing" width="780" height="400" decoding="async"></div><figcaption class="cap">An ME-28 encoder, opened up.</figcaption></figure>
         </div>
         <dl class="proto-chain"><div><dt>Objective</dt><dd>Measure distance from the wheels, then run the whole pick-and-drop mission.</dd></div><div><dt>Problem</dt><dd>The kit motors have no encoder, and rule R5.3 forbids modifying motors.</dd></div><div><dt>Alternatives</dt><dd>Keep taped references as the fallback, or move entirely to encoder counts.</dd></div><div><dt>Decision</dt><dd>Asked the organisers, then ordered motors and ME-28 encoders. They plug into the motor driver board, clear of the multiplexer pins. Wheel counts were calibrated against ten measured P2 runs, set out in the build log.</dd></div><div><dt>Result</dt><dd>P3 is ready: encoders fitted, counts calibrated from the P2 data, full mission code loaded.</dd></div></dl>
+      </article>
+      <article class="proto-stage is-soon" aria-labelledby="p4-title">
+        <p class="num proto-id" aria-hidden="true">P4</p>
+        <div class="proto-title"><h3 class="d3" id="p4-title">Coming up</h3><p style="margin-bottom:1rem"><span class="st st-dev">Next stage</span></p><p class="mute">Details of the fourth prototype will be published here soon.</p></div>
+        <div class="soon-wall" aria-hidden="true">
+          <div class="soon-ghost"><div class="soon-img"></div><div class="soon-lines"><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div></div></div>
+          <p class="soon-tag"><b>P4</b>Coming up</p>
+        </div>
       </article>
     </div>
   </div>

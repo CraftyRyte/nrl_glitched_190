@@ -126,15 +126,16 @@ def run():
         # prototype sequence: stage follows scroll
         top = page.evaluate("document.querySelector('.proto').getBoundingClientRect().top+scrollY"); H = page.evaluate("document.querySelector('.proto').offsetHeight - innerHeight")
         seen = []
-        for f in (0.05, 0.5, 0.92):
+        for f in (0.05, 0.3, 0.55, 0.92):
             page.evaluate(f"window.scrollTo(0,{top + H * f})"); page.wait_for_timeout(700)
             seen.append(page.evaluate("[...document.querySelectorAll('.proto-stage')].findIndex(s=>s.classList.contains('is-on'))"))
             check(page.evaluate("Math.abs(document.querySelector('.proto-in').getBoundingClientRect().top) < 2"), f"prototype sequence stays pinned at {f}")
-        check(seen == [0, 1, 2], f"prototype stages follow scroll: {seen}")
+        check(seen == [0, 1, 2, 3], f"prototype stages follow scroll: {seen}")
+        page.evaluate(f"window.scrollTo(0,{top + H * 0.7})"); page.wait_for_timeout(700)
         check(page.evaluate("document.querySelectorAll('.proto-stage.is-on .proto-chain div.is-on').length") == 5, "all five rows lit at the end of P3")
         t = page.locator(".proto-stage.is-on").inner_text().upper()
         check("READY" in t and "NOT FITTED" not in t and "NOT TESTED" not in t, "P3 is labelled ready")
-        page.evaluate(f"scrollTo(0,{top}+{H}*0.5)"); page.wait_for_timeout(700)
+        page.evaluate(f"scrollTo(0,{top}+{H}*0.3)"); page.wait_for_timeout(700)
         bx = page.evaluate("[...document.querySelectorAll('.proto-stage')].map(s=>Math.round(s.getBoundingClientRect().left))")
         check(bx[1] < 200 and bx[0] < -500 and bx[2] > 900, f"prototype stages slide horizontally: {bx}")
         # hood: three panels slide sideways
@@ -186,7 +187,7 @@ def run():
         ctx, page = open_page(b, "index.html", PHONE)
         check(not page.evaluate("document.documentElement.classList.contains('pin')"), "phone: pinned mode off")
         shown = page.evaluate("[...document.querySelectorAll('.proto-stage')].filter(s=>getComputedStyle(s).visibility==='visible'&&getComputedStyle(s).opacity==='1'&&s.offsetHeight>100).length")
-        check(shown == 3, f"phone: all three prototype stages are shown ({shown})")
+        check(shown == 4, f"phone: all four prototype stages are shown ({shown})")
         check(not page.locator(".nav-links").is_visible(), "phone: menu starts closed")
         page.locator(".nav-toggle").click()
         check(page.locator(".nav-links").is_visible() and page.locator(".nav-toggle").get_attribute("aria-expanded") == "true", "phone: menu opens")
