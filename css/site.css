@@ -140,6 +140,8 @@ table{border-collapse:collapse;width:100%}
 .hs{display:grid;gap:clamp(1.5rem,3vw,3rem)}
 .hs-stage{position:relative}
 .hs-stage img{width:100%}
+/* the source photo cuts the front tyre at its left and bottom edges: fade those edges */
+img[src*="pixel-hero"]{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%),linear-gradient(to top,transparent,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 6%),linear-gradient(to top,transparent,#000 6%);mask-composite:intersect}
 .hs-dot{position:absolute;left:var(--x);top:var(--y);width:2.1rem;height:2.1rem;margin:-1.05rem 0 0 -1.05rem;border-radius:50%;display:grid;place-items:center;font:600 .68rem var(--mono);color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--ink),0 0 0 .5rem rgba(242,242,240,.16);transition:background .2s,color .2s,box-shadow .25s}
 .hs-dot:hover{box-shadow:0 0 0 1px var(--ink),0 0 0 .8rem rgba(242,242,240,.22)}
 .hs-dot[aria-pressed="true"]{background:var(--red);color:var(--paper);box-shadow:0 0 0 1px var(--ink),0 0 0 .8rem rgba(229,38,46,.3)}
