@@ -128,10 +128,10 @@
     const L = live.getTotalLength();
     live.style.strokeDasharray = L;
     // where along the path each numbered stop sits, in visiting order
-    let from = 0; const N = 600;
+    let from = 0; const N = 1400;
     const at = stops.map(s => {
       const x = +s.dataset.x, y = +s.dataset.y;
-      for (let i = from; i <= N; i++) { const p = live.getPointAtLength(L * i / N); if (Math.hypot(p.x - x, p.y - y) < 9) { from = i + 6; return i / N; } }
+      for (let i = from; i <= N; i++) { const p = live.getPointAtLength(L * i / N); if (Math.hypot(p.x - x, p.y - y) < 9) { from = i + 12; return i / N; } }
       return 1;
     });
     const draw = r => {
@@ -144,7 +144,7 @@
     const play = () => {
       cancelAnimationFrame(raf);
       if (reduce.matches) return draw(1);
-      const t0 = performance.now(), dur = 11000;
+      const t0 = performance.now(), dur = 17000;
       const step = t => { const r = clamp((t - t0) / dur); draw(r); if (r < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     };

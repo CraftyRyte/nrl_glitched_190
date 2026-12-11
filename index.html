@@ -30,7 +30,7 @@
 <header class="nav">
   <a class="brand" href="index.html" aria-label="GLITCHED, Team 190. Home"><img src="images/logo.png" alt="" width="653" height="468"><span>Glitched <i>// Team 190</i></span></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-  <nav class="nav-links" id="nav-links" aria-label="Main"><a href="robot.html">The robot</a><a href="engineering.html">Engineering</a><a href="build-log.html">Build log</a><a href="team.html">Team</a><a href="strategy.html">Strategy</a></nav>
+  <nav class="nav-links" id="nav-links" aria-label="Main"><a href="robot.html">The robot</a><a href="engineering.html">Engineering</a><a href="build-log.html">Build log</a><a href="team.html">Team</a><a href="strategy.html">Strategy</a><a href="outreach.html">Outreach</a></nav>
 </header>
 <nav class="rail" aria-label="Chapters"></nav>
 <main id="main">
@@ -138,7 +138,7 @@
         <li class="is-on">Stage 1<b>P1 Manual kit</b></li>
         <li>Stage 2<b>P2 Line following</b></li>
         <li>Stage 3<b>P3 Encoders</b></li>
-        <li class="is-soon">Stage 4<b>P4 Coming up</b></li>
+        <li>Stage 4<b>P4 Payload</b></li>
         <li>Target<b>Full mission</b></li>
       </ol>
     </div>
@@ -162,19 +162,19 @@
       </article>
       <article class="proto-stage">
         <p class="num proto-id" aria-hidden="true">P3</p>
-        <div class="proto-title"><h3 class="d3">Encoders fitted</h3><p style="margin-bottom:1rem"><span class="st st-works">Ready</span></p><ul class="proto-config"><li>ME-28 encoders</li><li>Distance from wheel counts</li><li>Full autonomous mission code</li></ul></div>
+        <div class="proto-title"><h3 class="d3">Encoders</h3><ul class="proto-config"><li>ME-28 encoders on D1 and D2</li><li>Full autonomous mission code</li><li>Pick-up and drop</li></ul></div>
         <div class="proto-figs">
           <figure><div class="frame"><img src="images/encoder.webp" alt="A small round green encoder circuit board lying beside its opened black housing" width="780" height="400" decoding="async"></div><figcaption class="cap">An ME-28 encoder, opened up.</figcaption></figure>
         </div>
-        <dl class="proto-chain"><div><dt>Objective</dt><dd>Measure distance from the wheels, then run the whole pick-and-drop mission.</dd></div><div><dt>Problem</dt><dd>The kit motors have no encoder, and rule R5.3 forbids modifying motors.</dd></div><div><dt>Alternatives</dt><dd>Keep taped references as the fallback, or move entirely to encoder counts.</dd></div><div><dt>Decision</dt><dd>Asked the organisers, then ordered motors and ME-28 encoders. They plug into the motor driver board, clear of the multiplexer pins. Wheel counts were calibrated against ten measured P2 runs, set out in the build log.</dd></div><div><dt>Result</dt><dd>P3 is ready: encoders fitted, counts calibrated from the P2 data, full mission code loaded.</dd></div></dl>
+        <dl class="proto-chain"><div><dt>Objective</dt><dd>Measure distance from the wheels, then run the whole pick-and-drop mission.</dd></div><div><dt>Problem</dt><dd>The kit motors have no encoder, and rule R5.3 forbids modifying motors.</dd></div><div><dt>Alternatives</dt><dd>Keep taped references as the fallback, or move entirely to encoder counts.</dd></div><div><dt>Decision</dt><dd>Asked the organisers, then ordered motors and ME-28 encoders. They plug into the motor driver board, clear of the multiplexer pins. Ten measured P2 runs, set out in the build log, were used to calibrate P3.</dd></div><div><dt>Result</dt><dd>Precise distances, but the autonomous run did not work well. That led to P4.</dd></div></dl>
       </article>
-      <article class="proto-stage is-soon" aria-labelledby="p4-title">
+      <article class="proto-stage">
         <p class="num proto-id" aria-hidden="true">P4</p>
-        <div class="proto-title"><h3 class="d3" id="p4-title">Coming up</h3><p style="margin-bottom:1rem"><span class="st st-dev">Next stage</span></p><p class="mute">Details of the fourth prototype will be published here soon.</p></div>
-        <div class="soon-wall" aria-hidden="true">
-          <div class="soon-ghost"><div class="soon-img"></div><div class="soon-lines"><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div><div><span></span><p><i style="width:92%"></i><i style="width:78%"></i></p></div></div></div>
-          <p class="soon-tag"><b>P4</b>Coming up</p>
+        <div class="proto-title"><h3 class="d3">Drive base, payload and pick-up</h3><p style="margin-bottom:1rem"><span class="st st-works">Current</span></p><ul class="proto-config"><li>125 mm wheels, rated for 4 kg</li><li>Payload mechanism</li><li>Coasting stops</li></ul></div>
+        <div class="proto-figs">
+          <figure><div class="frame"><img src="images/wheel-125.webp" alt="One of the new 125 mm off-road wheels with a blue rim, fitted to Pixel" width="375" height="495" decoding="async"></div><figcaption class="cap">A 125 mm wheel.</figcaption></figure>
         </div>
+        <dl class="proto-chain"><div><dt>Objective</dt><dd>Give the 2.5 kg robot load capacity to spare and keep it balanced while carrying the payload.</dd></div><div><dt>Problem</dt><dd>The larger wheels raised the chassis, so the gripper no longer reached the floor. Cutting motor power abruptly made Pixel jerk and broke the 3D-printed wheel adapters.</dd></div><div><dt>Checklist</dt><dd>Going from 95 to 125 mm changed ride height, speed, momentum and floor thrust, so we rechecked in order: sensor height, calibration, motor floor, speed, turns, end bars and park.</dd></div><div><dt>Decision</dt><dd>Fitted 125 mm wheels and designed the payload mechanism around the combined centre of mass. Recalibrated the arm's pick-up position and replaced the abrupt cut with a coasting routine that ramps the motor command down.</dd></div><div><dt>Result</dt><dd>The wheels carry up to 4 kg, the gripper reaches the floor again, and Pixel stops smoothly without the jerk that damaged the adapters.</dd></div></dl>
       </article>
     </div>
   </div>
@@ -185,22 +185,22 @@
   <div class="wrap">
     <header class="cols">
       <div class="c7 stack"><p class="tag">06 <b>/ The robot</b></p><h2 class="d1" data-lines><span>Meet Pixel</span></h2></div>
-      <p class="c5 lede" style="align-self:end">A 2.5 kg differential-drive robot. Four geared 12 V motors, two per side, turn 10 cm wheels. Two digital servos work the arm and the gripper for the CORE ring.</p>
+      <p class="c5 lede" style="align-self:end">A 2.5 kg differential-drive robot. Four geared 12 V motors, two per side, turn 125 mm wheels. Three digital servos work the arm, the gripper and the payload release.</p>
     </header>
     <div class="hs" data-hs>
       <div class="hs-stage"><img src="images/pixel-hero.webp" srcset="images/pixel-hero-900.webp 900w, images/pixel-hero.webp 1280w" sizes="(max-width:1000px) 92vw, 58vw" alt="Pixel seen from the front left: four off-road tyres, clear acrylic plates on standoffs, a servo above the arm, and the curved arm and gripper at the front" width="1280" height="955" loading="lazy" decoding="async"><button class="hs-dot" type="button" style="--x:80%;--y:30%" data-k="1" aria-pressed="false" aria-label="Servo arm">1</button><button class="hs-dot" type="button" style="--x:95%;--y:42%" data-k="2" aria-pressed="false" aria-label="Gripper">2</button><button class="hs-dot" type="button" style="--x:67%;--y:19%" data-k="3" aria-pressed="false" aria-label="Digital servos">3</button><button class="hs-dot" type="button" style="--x:37%;--y:29%" data-k="4" aria-pressed="false" aria-label="HEXA Command Hub">4</button><button class="hs-dot" type="button" style="--x:15%;--y:74%" data-k="5" aria-pressed="false" aria-label="Drive wheels and motors">5</button><button class="hs-dot" type="button" style="--x:44%;--y:69%" data-k="6" aria-pressed="false" aria-label="Motor clamps">6</button><button class="hs-dot" type="button" style="--x:20%;--y:34%" data-k="7" aria-pressed="false" aria-label="Plate chassis">7</button></div>
-      <ol class="hs-list"><li class="hs-item" data-hs-item data-k="1"><button type="button" aria-expanded="false"><span>01</span>Servo arm</button><p>A fixed-plane arm that sweeps a 90° envelope, from stowed to scoring height. The driver sets its angle with the right stick.</p></li><li class="hs-item" data-hs-item data-k="2"><button type="button" aria-expanded="false"><span>02</span>Gripper</button><p>Toggles between two commanded positions, open and clamped. Its profile is cut around the 95 mm CORE ring.</p></li><li class="hs-item" data-hs-item data-k="3"><button type="button" aria-expanded="false"><span>03</span>Digital servos</button><p>Two digital servos, a Robokits RKI-1248 (20 kg·cm) and a Robotics Dynamix RDS-3225, driven directly by the Hub.</p></li><li class="hs-item" data-hs-item data-k="4"><button type="button" aria-expanded="false"><span>04</span>HEXA Command Hub</button><p>An ESP32-S3 controller. It runs our C++ firmware and the link to the driver station.</p></li><li class="hs-item" data-hs-item data-k="5"><button type="button" aria-expanded="false"><span>05</span>Drive wheels and motors</button><p>Four Johnson geared motors, 12 V and 300 RPM, two per side, turn 10 cm higher-grip wheels on set-screw hubs.</p></li><li class="hs-item" data-hs-item data-k="6"><button type="button" aria-expanded="false"><span>06</span>Motor clamps</button><p>Bolted 3D-printed clamps pass the drive torque into the base plate, so a motor cannot twist in its mount under load.</p></li><li class="hs-item" data-hs-item data-k="7"><button type="button" aria-expanded="false"><span>07</span>Plate chassis</button><p>3 mm laser-cut acrylic plates on aluminium standoffs keep the frame light and the centre of mass low.</p></li></ol>
+      <ol class="hs-list"><li class="hs-item" data-hs-item data-k="1"><button type="button" aria-expanded="false"><span>01</span>Servo arm</button><p>A fixed-plane arm that sweeps a 90° envelope, from stowed to scoring height. The driver sets its angle with the right stick.</p></li><li class="hs-item" data-hs-item data-k="2"><button type="button" aria-expanded="false"><span>02</span>Gripper</button><p>Toggles between two commanded positions, open and clamped. Its profile is cut around the 95 mm CORE ring.</p></li><li class="hs-item" data-hs-item data-k="3"><button type="button" aria-expanded="false"><span>03</span>Digital servos</button><p>Three digital servos, driven directly by the Hub, work the arm, gripper and payload release. Arm and gripper: a Robokits RKI-1248 (20 kg·cm) and a Robotics Dynamix RDS-3225.</p></li><li class="hs-item" data-hs-item data-k="4"><button type="button" aria-expanded="false"><span>04</span>HEXA Command Hub</button><p>An ESP32-S3 controller. It runs our C++ firmware and the link to the driver station.</p></li><li class="hs-item" data-hs-item data-k="5"><button type="button" aria-expanded="false"><span>05</span>Drive wheels and motors</button><p>Four Johnson geared motors, 12 V and 300 RPM, two per side, turn 125 mm wheels on set-screw hubs.</p></li><li class="hs-item" data-hs-item data-k="6"><button type="button" aria-expanded="false"><span>06</span>Motor clamps</button><p>Bolted 3D-printed clamps pass the drive torque into the base plate, so a motor cannot twist in its mount under load.</p></li><li class="hs-item" data-hs-item data-k="7"><button type="button" aria-expanded="false"><span>07</span>Plate chassis</button><p>3 mm laser-cut acrylic plates on aluminium standoffs keep the frame light and the centre of mass low.</p></li></ol>
     </div>
     <div style="margin-top:clamp(2.5rem,6vh,4rem)" data-rise><dl class="spec">
       <div><dt>Weight</dt><dd>About 2.5 kg<small>The limit is 8 kg</small></dd></div>
       <div><dt>Size</dt><dd>42 × 40.5 × 24 cm</dd></div>
       <div><dt>Drive</dt><dd>Differential, tank<small>Two sides commanded independently</small></dd></div>
       <div><dt>Motors</dt><dd>4 × 12 V, 300 RPM<small>Johnson geared, two per side</small></dd></div>
-      <div><dt>Wheels</dt><dd>10 cm<small>Higher-grip tyres on set-screw hubs</small></dd></div>
+      <div><dt>Wheels</dt><dd>125 mm<small>Set-screw hubs. Rated for a 4 kg robot.</small></dd></div>
       <div><dt>Controller</dt><dd>HEXA Command Hub<small>ESP32-S3</small></dd></div>
-      <div><dt>Actuation</dt><dd>2 digital servos<small>Arm and gripper</small></dd></div>
+      <div><dt>Actuation</dt><dd>3 digital servos<small>Arm, gripper and payload release</small></dd></div>
       <div><dt>Sensors</dt><dd>8-channel IR array<small>Plus ME-28 wheel encoders and an LSM6DSOX inertial unit</small></dd></div>
-      <div><dt>Speed</dt><dd>0.61 m/s measured<small>On the line. 1.57 m/s is the calculated full-power figure.</small></dd></div>
+      <div><dt>Speed</dt><dd>0.61 m/s measured<small>Line following on P2, before the wheel upgrade</small></dd></div>
     </dl></div>
     <p style="margin-top:2rem"><a class="link" href="robot.html">Pixel in full</a></p>
   </div>
@@ -269,13 +269,13 @@
   <div class="wrap cols">
     <header class="c12 stack" style="margin-bottom:clamp(1.5rem,4vh,3rem)">
       <p class="tag">08 <b>/ Autonomous Skill Challenge</b></p><h2 class="d1" data-lines><span>Making it</span><span>autonomous</span></h2>
-      <p class="lede" style="max-width:46ch">The route is nine stops: two red CORE to D1, two gold CORE to D2, then park on the left.</p>
+      <p class="lede" style="max-width:46ch">Thirteen stops: all six Pick-Ups, D1, D2 and D3 twice each, then park on the left.</p>
     </header>
     <div class="c6"><div data-route>
       <div class="route">
         <svg viewBox="80 55 870 780" role="img" aria-labelledby="route-t route-d">
           <title id="route-t">Autonomous route</title>
-          <desc id="route-d">The robot starts in the right-hand box, climbs the right side of the track to collect two red CORE and drop them at D1, crosses the top to collect two gold CORE and drop them at D2, then runs down the left side and parks in the left-hand box. Nine stops.</desc>
+          <desc id="route-d">The robot starts in the right-hand box and follows the line to all six Pick-Ups in turn. Two red CORE from the right go to D1, two gold CORE from the top go to D2 and two blue CORE from the left go to D3. It then parks in the left-hand box. Thirteen stops.</desc>
           <rect class="drop" x="390" y="355" width="250" height="250"/>
           <path class="trk" d="M340 730H263V230H765V730H690 M390 230V103 M372 103h36 M640 230V103 M622 103h36 M765 355H890 M890 337v36 M765 605H890 M890 587v36 M263 355H138 M138 337v36 M263 605H138 M138 587v36 M515 230V355 M497 355h36 M765 480H640 M640 462v36 M263 480H390 M390 462v36"/>
           <rect class="zone" x="340" y="668" width="123" height="124"/><rect class="zone" x="565" y="668" width="125" height="124"/>
@@ -284,19 +284,19 @@
           <text class="lbl" x="185" y="382">P5</text><text class="lbl" x="185" y="632">P6</text><text class="lbl" x="470" y="300">D2</text><text class="lbl" x="690" y="508">D1</text><text class="lbl" x="310" y="508">D3</text>
           <text class="lbl" x="472" y="585">Drop Zone</text><text x="352" y="820">PARK ZONE</text><text x="574" y="820">START ZONE</text>
           <path class="path" d="M690 730H765V230H263V730H340"/>
-          <path class="path-live" d="M690 730H765V605H890H765V480H640H765V355H890H765V480H640H765V230H640V103V230H515V355V230H390V103V230H515V355V230H263V730H340"/>
-          <g class="stop" data-x="890" data-y="605" data-label="P1, pick up a red CORE"><circle cx="865" cy="577" r="13"/><text x="865" y="577">1</text></g><g class="stop" data-x="640" data-y="480" data-label="D1, drop"><circle cx="718" cy="452" r="13"/><text x="718" y="452">2</text></g><g class="stop" data-x="890" data-y="355" data-label="P2, pick up a red CORE"><circle cx="865" cy="327" r="13"/><text x="865" y="327">3</text></g><g class="stop" data-x="640" data-y="480" data-label="D1, drop"><circle cx="680" cy="452" r="13"/><text x="680" y="452">4</text></g><g class="stop" data-x="640" data-y="103" data-label="P3, pick up a gold CORE"><circle cx="612" cy="150" r="13"/><text x="612" y="150">5</text></g><g class="stop" data-x="515" data-y="355" data-label="D2, drop"><circle cx="543" cy="272" r="13"/><text x="543" y="272">6</text></g><g class="stop" data-x="390" data-y="103" data-label="P4, pick up a gold CORE"><circle cx="362" cy="150" r="13"/><text x="362" y="150">7</text></g><g class="stop" data-x="515" data-y="355" data-label="D2, drop"><circle cx="543" cy="312" r="13"/><text x="543" y="312">8</text></g><g class="stop" data-x="340" data-y="730" data-label="Park zone"><circle cx="400" cy="646" r="13"/><text x="400" y="646">9</text></g>
+          <path class="path-live" d="M690 730H765V605H890H765V480H640H765V355H890H765V480H640H765V230H640V103V230H515V355V230H390V103V230H515V355V230H263V355H138H263V480H390H263V605H138H263V480H390H263V730H340"/>
+          <g class="stop" data-x="890" data-y="605" data-label="P1, pick up a red CORE"><circle cx="865" cy="577" r="13"/><text x="865" y="577">1</text></g><g class="stop" data-x="640" data-y="480" data-label="D1, drop"><circle cx="718" cy="452" r="13"/><text x="718" y="452">2</text></g><g class="stop" data-x="890" data-y="355" data-label="P2, pick up a red CORE"><circle cx="865" cy="327" r="13"/><text x="865" y="327">3</text></g><g class="stop" data-x="640" data-y="480" data-label="D1, drop"><circle cx="680" cy="452" r="13"/><text x="680" y="452">4</text></g><g class="stop" data-x="640" data-y="103" data-label="P3, pick up a gold CORE"><circle cx="612" cy="150" r="13"/><text x="612" y="150">5</text></g><g class="stop" data-x="515" data-y="355" data-label="D2, drop"><circle cx="543" cy="272" r="13"/><text x="543" y="272">6</text></g><g class="stop" data-x="390" data-y="103" data-label="P4, pick up a gold CORE"><circle cx="362" cy="150" r="13"/><text x="362" y="150">7</text></g><g class="stop" data-x="515" data-y="355" data-label="D2, drop"><circle cx="543" cy="312" r="13"/><text x="543" y="312">8</text></g><g class="stop" data-x="138" data-y="355" data-label="P5, pick up a blue CORE"><circle cx="165" cy="327" r="13"/><text x="165" y="327">9</text></g><g class="stop" data-x="390" data-y="480" data-label="D3, drop"><circle cx="310" cy="452" r="13"/><text x="310" y="452">10</text></g><g class="stop" data-x="138" data-y="605" data-label="P6, pick up a blue CORE"><circle cx="165" cy="577" r="13"/><text x="165" y="577">11</text></g><g class="stop" data-x="390" data-y="480" data-label="D3, drop"><circle cx="348" cy="452" r="13"/><text x="348" y="452">12</text></g><g class="stop" data-x="340" data-y="730" data-label="Park zone"><circle cx="400" cy="646" r="13"/><text x="400" y="646">13</text></g>
           <circle class="bot" cx="690" cy="730" r="10"/>
         </svg>
       </div>
-      <div class="route-bar"><p class="mono" aria-live="polite"><span class="st st-works">Ready</span> &nbsp; <span data-route-step>Start zone</span></p><button type="button" data-replay>Replay the route</button></div>
+      <div class="route-bar"><p class="mono" aria-live="polite"><span class="st st-works">Works 100%</span> &nbsp; <span data-route-step>Start zone</span></p><button type="button" data-replay>Replay the route</button></div>
     </div></div>
     <div class="c6">
       <div class="board">
-        <section><h3 class="d4">Works today</h3><ul><li>Follows the line to a junction with PID steering.</li><li>Stops at the right junction in 3 to 4 of 6 to 7 runs.</li><li>Pick-up under driver control.</li></ul></section>
-        <section><h3 class="d4">Measured</h3><ul><li>1.88 m in 3 s and 3.11 m in 5 s.</li><li>About 0.61 m/s on the line.</li><li>Inertial distance over-read by about 1.6×.</li></ul></section>
-        <section><h3 class="d4">Ready in P3</h3><ul><li>ME-28 encoders fitted.</li><li>Automated pick-up, U-turn and drop.</li><li>The clock check and parking.</li></ul></section>
-        <section><h3 class="d4">Calibrated from</h3><ul><li>Ten straight P2 runs, 44.5 to 45.5 in.</li><li>Left count 1471 to 1509, right 1606 to 1618.</li><li>Drift 9.2 to 16.8 cm to the left.</li></ul></section>
+        <section><h3 class="d4">Works 100% in testing</h3><ul><li>Leaving the black Start box.</li><li>Following the line to each Pick-Up and gripping the CORE.</li><li>Dropping at D1, D2 and D3 twice each, then parking.</li></ul></section>
+        <section><h3 class="d4">How it runs</h3><ul><li>About 90 steps: 6 pick-ups, 3 × 2 drop visits.</li><li>Timed moves, scaled for speed and the 125 mm wheels.</li><li>PD line steering: kP 0.50, kD 0.04.</li></ul></section>
+        <section><h3 class="d4">If something goes wrong</h3><ul><li>After a turn timeout it searches for the line, up to five times.</li><li>Fallbacks cover a misread junction.</li><li>Any other fault stops the robot and shows its name on the Hub.</li></ul></section>
+        <section class="is-dashed"><h3 class="d4">Open action</h3><ul><li>Repeat the route tests at different battery charge levels.</li></ul></section>
       </div>
       <p style="margin-top:1.8rem"><a class="link" href="strategy.html#autonomous">The full sequence</a></p>
     </div>
@@ -324,19 +324,19 @@
       <p class="lede" style="max-width:46ch">We play an offensive game and rarely defend. Contact inside an opponent's perimeter and de-scoring both carry penalties.</p>
     </header>
     <ol class="phases c12">
-      <li><p class="mono mute">Phase 01</p><h3 class="d3">Autonomous</h3><p>Leave the box, follow the line, pick and drop CORE. The first junction is proven. The rest is in test.</p></li>
-      <li><p class="mono mute">Phase 02</p><h3 class="d3">Driver control</h3><p>Cycle CORE to the High Poles, and use the Cargo Bay to unlock Starburst early.</p></li>
-      <li><p class="mono mute">Phase 03</p><h3 class="d3">Endgame</h3><p>Final 30 seconds: Balance on the Space Station for 15, or Dock for 8.</p></li>
+      <li><p class="mono mute">Phase 01</p><h3 class="d3">Autonomous</h3><p>Leave the box, visit all six Pick-Ups, drop at D1, D2 and D3 twice each, then park. Every step works in testing.</p></li>
+      <li><p class="mono mute">Phase 02</p><h3 class="d3">Driver control</h3><p>Deliver the payload, cycle CORE to the High Poles and build the Star Poles from the Star Map.</p></li>
+      <li><p class="mono mute">Phase 03</p><h3 class="d3">Endgame</h3><p>With 25 seconds left: Balance on the Space Station for 15, or Dock for 8.</p></li>
     </ol>
     <div class="c6" style="margin-top:clamp(2.5rem,6vh,4rem)">
       <h3 class="d4" style="margin-bottom:1rem">Expected score</h3>
       <dl class="sum">
         <div><dt>6 CORE on High Poles, 3 each</dt><dd>18</dd></div>
-        <div><dt>3 CORE on Star Poles, 5 each</dt><dd>15</dd></div>
+        <div><dt>Star Map: 5 + 7 + 7 + 10</dt><dd>29</dd></div>
         <div><dt>Dock on the Space Station</dt><dd>8</dd></div>
-        <div class="total"><dt>Total. Balance instead of Dock adds 7.</dt><dd>41 to 48</dd></div>
+        <div class="total"><dt>Total. Balance instead of Dock adds 7.</dt><dd>55 to 62</dd></div>
       </dl>
-      <p class="cap">Our own arithmetic for a target match. These are expected scores, not competition results.</p>
+      <p class="cap">Our own arithmetic for a match that goes fully to plan; our target is 40 to 50. These are expected scores, not competition results.</p>
     </div>
     <div class="c5 s8" style="margin-top:clamp(2.5rem,6vh,4rem)">
       <h3 class="d4" style="margin-bottom:1rem">Who does what</h3>
@@ -359,18 +359,19 @@
       <p class="lede">Our whole brand is the mask. We publish member introductions, the kit unboxing, build progress and competition updates, all shot on a phone under the same red and blue light.</p>
       <div>
         <div class="stats">
-          <div><p class="num">92</p><p>Followers</p></div>
-          <div><p class="num">26</p><p>Posts</p></div>
-          <div><p class="num">21.7K</p><p>Reach and views</p></div>
+          <div><p class="num">164</p><p>Followers</p></div>
+          <div><p class="num">33</p><p>Posts</p></div>
+          <div><p class="num">30K</p><p>Views</p></div>
         </div>
-        <p class="cap" style="color:var(--ink)">Figures as of 2 December 2026. They are a snapshot, not a live count.</p>
+        <p class="cap" style="color:var(--ink)">Figures from our December 2026 engineering portfolio. They are a snapshot, not a live count. Our best performer is the "Building more than just robots" reel.</p>
       </div>
       <ul class="plays">
         <li><h3 class="d4">Meet the masks <small>1 post a week</small></h3><p>One member introduction a week, in mask and formal wear. The role is hinted at. The face never is.</p></li>
         <li><h3 class="d4">Glitch Log <small>15 s a week</small></h3><p>A quick build-progress clip of Pixel, plus an unboxing reel when the kit arrived.</p></li>
         <li><h3 class="d4">Spirit Cheer <small>Trend reel</small></h3><p>Our masked take on the "We've got spirit" cheer trend.</p></li>
-        <li><h3 class="d4">Mask Stickers <small>Final day</small></h3><p>Two stickers for the final day of NRL: one with a QR code to our Instagram, one with our logo.</p></li>
+        <li><h3 class="d4">Mask Stickers <small>Final day</small></h3><p>Team Glitched logo stickers for the final day of NRL.</p></li>
       </ul>
+      <p style="max-width:52ch">Off the field, Namma Foundation funded our solar-light car workshops for school students. <a class="link" href="outreach.html">Our outreach</a></p>
       <div class="end-links" style="justify-content:flex-start"><a class="link" href="https://www.instagram.com/_glitch_d/" rel="noopener">Instagram @_glitch_d</a><a class="link" href="https://www.youtube.com/@Glitched_NRL-190" rel="noopener">YouTube @Glitched_NRL-190</a></div>
     </div>
     <figure class="c4 s8 fig" data-p style="align-self:center"><div class="poster"><img src="images/poster.webp" alt="GLITCHED Team 190 poster: masked team members, Pixel under neon light, and a circuit board" width="900" height="1200" loading="lazy" decoding="async"></div></figure>

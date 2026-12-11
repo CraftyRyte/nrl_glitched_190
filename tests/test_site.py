@@ -13,7 +13,7 @@ import os, sys, re
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE", "http://localhost:8777/")
-PAGES = ["index.html", "robot.html", "engineering.html", "build-log.html", "team.html", "strategy.html", "member.html?id=1"]
+PAGES = ["index.html", "robot.html", "engineering.html", "build-log.html", "team.html", "strategy.html", "outreach.html", "member.html?id=1"]
 DESKTOP, PHONE = {"width": 1440, "height": 900}, {"width": 390, "height": 844}
 fails, passes = [], 0
 
@@ -134,7 +134,7 @@ def run():
         page.evaluate(f"window.scrollTo(0,{top + H * 0.7})"); page.wait_for_timeout(700)
         check(page.evaluate("document.querySelectorAll('.proto-stage.is-on .proto-chain div.is-on').length") == 5, "all five rows lit at the end of P3")
         t = page.locator(".proto-stage.is-on").inner_text().upper()
-        check("READY" in t and "NOT FITTED" not in t and "NOT TESTED" not in t, "P3 is labelled ready")
+        check("NOT FITTED" not in t and "NOT TESTED" not in t, "P3 has no not-tested wording")
         page.evaluate(f"scrollTo(0,{top}+{H}*0.3)"); page.wait_for_timeout(700)
         bx = page.evaluate("[...document.querySelectorAll('.proto-stage')].map(s=>Math.round(s.getBoundingClientRect().left))")
         check(bx[1] < 200 and bx[0] < -500 and bx[2] > 900, f"prototype stages slide horizontally: {bx}")
@@ -172,7 +172,7 @@ def run():
         # ---- engineering + strategy interactions ----
         ctx, page = open_page(b, "engineering.html", DESKTOP)
         page.evaluate("document.querySelector('#controls .map').scrollIntoView({block:'center'})"); page.wait_for_timeout(300)
-        page.locator("#controls .map tbody tr").nth(4).click()
+        page.locator("#controls .map tbody tr").nth(5).click()
         check(page.locator("#controls .hs-dot[aria-pressed=true]").get_attribute("data-k") == "rb", "controller table highlights the RB button")
         page.locator("#electrical .zoom").click(); page.wait_for_timeout(300)
         check(page.evaluate("document.querySelector('dialog.viewer').open"), "engineering: wiring viewer opens")
@@ -201,7 +201,7 @@ def run():
         scroll_through(page)
         hidden = page.evaluate("[...document.querySelectorAll('[data-rise],[data-lines] span')].filter(e=>getComputedStyle(e).opacity==='0'||getComputedStyle(e).clipPath.includes('100%')).length")
         check(hidden == 0, f"reduced motion: {hidden} elements still hidden")
-        check(page.locator("#autonomous .stop.is-on").count() == 9, "reduced motion: route shown complete")
+        check(page.locator("#autonomous .stop.is-on").count() == 13, "reduced motion: route shown complete")
         ctx.close()
 
         # ---- without JavaScript the content is still there ----
